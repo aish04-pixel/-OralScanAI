@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OralScan AI - AI-Powered Oral Cancer Screening System</title>
+    <meta name="description" content="AI-Powered Oral Cancer Early Detection System using Deep Learning, Convolutional Neural Networks (CNN), and Explainable AI (Grad-CAM).">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- External Stylesheet -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Ambient Background Lighting -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar-header">
+        <nav class="navbar container">
+            <a href="#" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">OralScan <span class="accent-text">AI</span></span>
+                    <span class="brand-tag">Deep Learning Healthcare</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#upload" class="nav-link">Screening</a></li>
+                <li><a href="#results" class="nav-link">Prediction</a></li>
+                
+                <li><a href="#awareness" class="nav-link">Awareness</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="status-badge pulse-badge">
+                    <span class="pulse-dot"></span>
+                    CNN Model v2.4 Active
+                </span>
+                <a href="#upload" class="btn btn-nav">
+                    <i class="fa-solid fa-bolt"></i> Start Scan
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero-section section-padding">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="badge-pill">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Medical AI Diagnostic Support System</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        AI-Powered <br>
+                        <span class="gradient-text">Oral Cancer Screening</span>
+                    </h1>
+                    
+                    <p class="hero-subtitle">
+                        Early detection support using Deep Learning and Convolutional Neural Networks
+                    </p>
+
+                    <div class="hero-features-list">
+                        <div class="feature-tag">
+                            <i class="fa-solid fa-bolt-lightning"></i> Real-time CNN Classification
+                        </div>
+                        <div class="feature-tag">
+                            <i class="fa-solid fa-eye"></i> Grad-CAM Visual Heatmaps
+                        </div>
+                        <div class="feature-tag">
+                            <i class="fa-solid fa-chart-pie"></i> Precision Risk Scoring
+                        </div>
+                    </div>
+
+                    <div class="hero-cta-group">
+                        <a href="#upload" class="btn btn-primary btn-glow">
+                            <span>Start Screening</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#xai" class="btn btn-secondary">
+                            <i class="fa-solid fa-brain"></i>
+                            <span>View XAI Technology</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats-row">
+                        <div class="stat-item">
+                            <span class="stat-number">CNN</span>
+                            <span class="stat-label">Deep Learning Model</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">&lt; 2.5s</span>
+                            <span class="stat-label">Inference Speed</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">Grad-CAM</span>
+                            <span class="stat-label">Explainable AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Futuristic AI/Medical Illustration Placeholder -->
+                <div class="hero-illustration-wrapper">
+                    <div class="glass-card hero-illustration-card">
+                        <div class="scan-line-animation"></div>
+                        
+                        <!-- Futuristic Holographic Medical Diagnostic Graphic -->
+                        <div class="medical-illustration-placeholder">
+                            <svg class="hero-svg-graphic" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="200" cy="150" r="110" stroke="url(#blue_teal_grad)" stroke-width="2" stroke-dasharray="6 6" class="spin-slow" />
+                                <circle cx="200" cy="150" r="85" stroke="rgba(14, 165, 233, 0.3)" stroke-width="1.5" />
+                                <circle cx="200" cy="150" r="60" fill="url(#core_glow)" />
+                                
+                                <!-- Neural Network Nodes -->
+                                <g class="neural-nodes">
+                                    <circle cx="150" cy="110" r="6" fill="#0284c7" />
+                                    <circle cx="250" cy="110" r="6" fill="#0d9488" />
+                                    <circle cx="130" cy="160" r="6" fill="#14b8a6" />
+                                    <circle cx="270" cy="160" r="6" fill="#0284c7" />
+                                    <circle cx="170" cy="200" r="6" fill="#10b981" />
+                                    <circle cx="230" cy="200" r="6" fill="#0d9488" />
+                                    
+                                    <!-- Connecting Axons -->
+                                    <line x1="150" y1="110" x2="200" y2="150" stroke="rgba(2, 132, 199, 0.4)" stroke-width="1.5" />
+                                    <line x1="250" y1="110" x2="200" y2="150" stroke="rgba(13, 148, 136, 0.4)" stroke-width="1.5" />
+                                    <line x1="130" y1="160" x2="200" y2="150" stroke="rgba(20, 184, 166, 0.4)" stroke-width="1.5" />
+                                    <line x1="270" y1="160" x2="200" y2="150" stroke="rgba(2, 132, 199, 0.4)" stroke-width="1.5" />
+                                    <line x1="170" y1="200" x2="200" y2="150" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1.5" />
+                                    <line x1="230" y1="200" x2="200" y2="150" stroke="rgba(13, 148, 136, 0.4)" stroke-width="1.5" />
+                                </g>
+
+                                <!-- Medical Cross Shield Center -->
+                                <path d="M192 135 H208 V144 H217 V156 H208 V165 H192 V156 H183 V144 H192 Z" fill="#ffffff" />
+
+                                <defs>
+                                    <linearGradient id="blue_teal_grad" x1="0" y1="0" x2="400" y2="300">
+                                        <stop offset="0%" stop-color="#0284c7" />
+                                        <stop offset="50%" stop-color="#0d9488" />
+                                        <stop offset="100%" stop-color="#10b981" />
+                                    </linearGradient>
+                                    <radialGradient id="core_glow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="rgba(14, 165, 233, 0.35)" />
+                                        <stop offset="100%" stop-color="rgba(13, 148, 136, 0.02)" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Floating HUD Overlay Badges -->
+                        <div class="hud-card hud-top-right floating-element">
+                            <div class="hud-icon"><i class="fa-solid fa-dna"></i></div>
+                            <div class="hud-info">
+                                <span class="hud-title">Deep Feature Extraction</span>
+                                <span class="hud-val">512 Conv Filters</span>
+                            </div>
+                        </div>
+
+                        <div class="hud-card hud-bottom-left floating-element-delay">
+                            <div class="hud-icon green-icon"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="hud-info">
+                                <span class="hud-title">ROI Lesion Mapping</span>
+                                <span class="hud-val">Automated Analysis</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-tech-badge">
+                            <i class="fa-solid fa-microchip"></i> Custom CNN Architecture
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Image Upload Section -->
+        <section id="upload" class="upload-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-upload"></i> Diagnostic Pipeline</span>
+                    <h2 class="section-title">Image Upload</h2>
+                    <p class="section-subtitle">Select or drag & drop a high-resolution oral cavity image for instant deep learning analysis</p>
+                </div>
+
+                <div class="upload-container">
+                    <form action="/predict" method="POST" enctype="multipart/form-data">
+                        <div class="glass-card upload-card" id="drop-zone">
+<input type="file" name="image" id="file-input" accept="image/jpeg, image/png, image/jpg" class="file-input-hidden" required>                            
+                            <img id="preview-image" 
+     style="display:none; width:250px; border-radius:15px; margin-bottom:20px;">
+     <div class="upload-idle-state">
+                                <div class="upload-icon-wrapper">
+                                    <i class="fa-solid fa-cloud-arrow-up upload-main-icon"></i>
+                                    <div class="upload-pulse-ring"></div>
+                                </div>
+                                
+                                <h3 class="upload-heading">Upload Oral Cavity Image</h3>
+                                <p class="upload-subtext">Drag & drop your clinical image file here or click to browse</p>
+                                
+                                <div class="format-chips">
+                                    <span class="chip"><i class="fa-regular fa-file-image"></i> Supported Formats: JPG, PNG</span>
+                                    <span class="chip"><i class="fa-solid fa-weight-hanging"></i> Max File Size: 15MB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analyze Submission Action -->
+                        <div class="upload-action-box text-center">
+                            <button type="submit" class="btn btn-primary btn-lg btn-glow-teal">
+                                <i class="fa-solid fa-microchip"></i>
+                                <span>Analyze Image</span>
+                            </button>
+                            <p class="analyze-note"><i class="fa-solid fa-lock"></i> Encrypted client-side data transmission for medical privacy.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Prediction Result Section -->
+        <section id="results" class="results-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge badge-teal"><i class="fa-solid fa-square-poll-vertical"></i> Diagnostic Output</span>
+                    <h2 class="section-title">Prediction Result</h2>
+                    <p class="section-subtitle">Deep learning classification output generated by the Convolutional Neural Network pipeline</p>
+                </div>
+
+                <!-- Premium Result Card with Glassmorphism -->
+                <div class="glass-card result-card">
+                    <div class="result-card-header">
+                        <div class="result-header-title">
+                            <i class="fa-solid fa-notes-medical"></i>
+                            <span>CNN Diagnostic Report</span>
+                        </div>
+                        <div class="timestamp-badge">
+                            <i class="fa-regular fa-clock"></i> Flask Model Output
+                        </div>
+                    </div>
+
+                    <div class="result-body-grid">
+                        
+                        <!-- Circular Confidence Visualization -->
+                        <div class="result-viz-col">
+                            <div class="confidence-circle-container">
+                                <div class="css-circular-gauge">
+                                    <div class="circle-center-content">
+                                        <!-- Flask Variable Space: {{ confidence }} -->
+                                        <span class="confidence-val-num">{{ confidence }}</span>
+                                        <span class="confidence-val-label">Confidence</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="confidence-scale-bar">
+                                <span class="scale-min">0%</span>
+                                <div class="scale-track"><div class="scale-fill"></div></div>
+                                <span class="scale-max">100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Prediction & Risk Indicators -->
+                        <div class="result-details-col">
+                            
+                            <!-- Flask Prediction Variable Space -->
+                            <div class="detail-block">
+                                <span class="detail-label">Prediction Result:</span>
+                                <div class="prediction-result-box">
+                                    <i class="fa-solid fa-circle-check result-status-icon text-green"></i>
+                                    <span class="prediction-text">
+                                        <!-- Flask Variable Space: {{ prediction }} -->
+                                        {{ prediction }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Risk Indicator -->
+                            <div class="detail-block">
+                                <span class="detail-label">Risk Indicator:</span>
+                                <div class="risk-indicator-pill risk-low">
+                                    <span class="risk-dot"></span>
+                                    <span class="risk-title">AI Screening Result<</span>
+                                    <span class="risk-sub">Based on CNN image classification</span>
+                                </div>
+                            </div>
+
+                            <!-- Mini Metrics Grid -->
+                            <div class="metrics-mini-grid">
+                                <div class="mini-metric-item">
+                                    <span class="m-title">Architecture</span>
+                                    <span class="m-val">CNN ResNet-50</span>
+                                </div>
+                                <div class="mini-metric-item">
+                                    <span class="m-title">Softmax Prob</span>
+                                    <span class="m-val">0.9682</span>
+                                </div>
+                                <div class="mini-metric-item">
+                                    <span class="m-title">Input Dimensions</span>
+                                    <span class="m-val">224 x 224 px</span>
+                                </div>
+                                <div class="mini-metric-item">
+                                    <span class="m-title">Clinical Status</span>
+                                    <span class="m-val text-green">Screening Complete</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Clinical Recommendation Summary Box -->
+                    <div class="clinical-recommendation-box">
+                        <div class="rec-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                        <div class="rec-content">
+                            <h4 class="rec-heading">Diagnostic Summary & Clinical Recommendation</h4>
+                            <p class="rec-text">
+                                The deep learning model analyzed cellular patterns and mucosal texture features. No malignant characteristics or ulceration anomalies were detected above threshold limits. Annual routine dental checkup recommended.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+        
+
+        <!-- 5. Awareness Section -->
+        <section id="awareness" class="awareness-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-heart-pulse"></i> Healthcare Knowledge</span>
+                    <h2 class="section-title">Oral Health & Awareness</h2>
+                    <p class="section-subtitle">Crucial clinical guidelines, early warning indicators, and preventive measures</p>
+                </div>
+
+                <div class="awareness-cards-grid">
+                    
+                    <!-- Card 1: Early Detection -->
+                    <div class="glass-card awareness-card">
+                        <div class="card-icon-badge icon-blue">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="card-title">Early Detection</h3>
+                        <p class="card-desc">
+                            Detecting oral lesions at Stage I dramatically increases 5-year survival rates to over 85%. Non-invasive screening allows timely clinical interventions before dysplasia advances.
+                        </p>
+                        <ul class="awareness-list">
+                            <li><i class="fa-solid fa-circle-check"></i> High 5-Year Survival Rate in Early Stages</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Non-Invasive 5-Minute Screening Process</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Preserves Tissue Function & Quality of Life</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2: Common Symptoms -->
+                    <div class="glass-card awareness-card">
+                        <div class="card-icon-badge icon-teal">
+                            <i class="fa-solid fa-notes-medical"></i>
+                        </div>
+                        <h3 class="card-title">Common Symptoms</h3>
+                        <p class="card-desc">
+                            Be vigilant of persistent mucosal changes. Any unhealed sore or patch lasting longer than 14 days warrants professional biopsy and clinical evaluation.
+                        </p>
+                        <ul class="awareness-list">
+                            <li><i class="fa-solid fa-circle-exclamation text-amber"></i> Red or White Mucosal Patches (Erythroplakia/Leukoplakia)</li>
+                            <li><i class="fa-solid fa-circle-exclamation text-amber"></i> Non-Healing Ulcers or Lumps in Mouth/Tongue</li>
+                            <li><i class="fa-solid fa-circle-exclamation text-amber"></i> Unexplained Bleeding or Difficulty Swallowing</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3: Prevention Tips -->
+                    <div class="glass-card awareness-card">
+                        <div class="card-icon-badge icon-green">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <h3 class="card-title">Prevention Tips</h3>
+                        <p class="card-desc">
+                            Adopting proactive lifestyle habits significantly mitigates oral oncogenic risks and maintains mucosal immune defense.
+                        </p>
+                        <ul class="awareness-list">
+                            <li><i class="fa-solid fa-leaf text-green"></i> Eliminate Tobacco, Smoking & Betel Nut Usage</li>
+                            <li><i class="fa-solid fa-leaf text-green"></i> Limit Alcohol Consumption & Maintain Oral Hygiene</li>
+                            <li><i class="fa-solid fa-leaf text-green"></i> Regular Dental Screenings & Nutrient-Rich Diet</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Disclaimer Section -->
+        <section id="disclaimer" class="disclaimer-section">
+            <div class="container">
+                <div class="glass-card disclaimer-card">
+                    <div class="disclaimer-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="disclaimer-content">
+                        <h4 class="disclaimer-title">Medical Disclaimer</h4>
+                        <p class="disclaimer-text">
+                            This AI system is designed for educational and screening support purposes only and does not replace professional medical diagnosis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content text-center">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-microscope text-teal"></i>
+                    <span>OralScan <span class="accent-text">AI</span></span>
+                </div>
+                <p class="footer-sub">Convolutional Neural Network Deep Learning Project</p>
+            </div>
+            <div class="footer-divider"></div>
+            <p class="copyright-text">
+                &copy; 2026 OralScan AI | Deep Learning Healthcare Project
+            </p>
+            <div class="footer-tags">
+                <span><i class="fa-solid fa-code"></i> Python / PyTorch / Flask</span>
+                <span><i class="fa-solid fa-brain"></i> Grad-CAM XAI</span>
+                <span><i class="fa-solid fa-graduation-cap"></i> Final Year Project</span>
+            </div>
+        </div>
+    </footer>
+<script>
+
+const fileInput = document.getElementById("file-input");
+const preview = document.getElementById("preview-image");
+
+fileInput.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(file){
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+
+    }
+
+});
+
+</script>
+</body>
+</html>
