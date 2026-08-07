@@ -305,33 +305,92 @@
                                     <span class="m-title">Architecture</span>
                                     <span class="m-val">CNN ResNet-50</span>
                                 </div>
-                                <div class="mini-metric-item">
-                                    <span class="m-title">Softmax Prob</span>
-                                    <span class="m-val">0.9682</span>
-                                </div>
+                               <div class="mini-metric-item">
+    <span class="m-title">AI Confidence</span>
+    <span class="m-val">{{ confidence }}%</span>
+</div>
                                 <div class="mini-metric-item">
                                     <span class="m-title">Input Dimensions</span>
                                     <span class="m-val">224 x 224 px</span>
                                 </div>
                                 <div class="mini-metric-item">
-                                    <span class="m-title">Clinical Status</span>
-                                    <span class="m-val text-green">Screening Complete</span>
-                                </div>
+    <span class="m-title">Risk Level</span>
+    <span class="m-val">{{ risk }}</span>
+</div>
                             </div>
 
                         </div>
                     </div>
 
-                    <!-- Clinical Recommendation Summary Box -->
                     <div class="clinical-recommendation-box">
-                        <div class="rec-icon"><i class="fa-solid fa-stethoscope"></i></div>
-                        <div class="rec-content">
-                            <h4 class="rec-heading">Diagnostic Summary & Clinical Recommendation</h4>
-                            <p class="rec-text">
-                                The deep learning model analyzed cellular patterns and mucosal texture features. No malignant characteristics or ulceration anomalies were detected above threshold limits. Annual routine dental checkup recommended.
-                            </p>
-                        </div>
-                    </div>
+
+    <div class="rec-icon">
+        <i class="fa-solid fa-robot"></i>
+    </div>
+    <div class="glass-card" style="margin-top:30px; padding:30px;">
+
+    <h3 style="margin-bottom:20px;">
+        <i class="fa-solid fa-file-medical"></i>
+        AI Screening Report
+    </h3>
+
+    <table style="width:100%; border-collapse:collapse;">
+
+        <tr>
+            <td><strong>Prediction</strong></td>
+            <td>{{ prediction }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Confidence</strong></td>
+            <td>{{ confidence }}%</td>
+        </tr>
+
+        <tr>
+            <td><strong>Risk Level</strong></td>
+            <td>{{ risk }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>AI Explanation</strong></td>
+            <td>{{ explanation }}</td>
+        </tr>
+
+        <tr>
+            <td><strong>Recommendation</strong></td>
+            <td>{{ recommendation }}</td>
+        </tr>
+
+    </table>
+
+</div>
+
+    <div class="rec-content">
+
+        <h4 class="rec-heading">AI Decision Summary</h4>
+
+        <p class="rec-text">
+            <strong>Risk Level:</strong> {{ risk }}
+        </p>
+
+        <p class="rec-text">
+            {{ explanation }}
+        </p>
+
+        <p class="rec-text">
+            <strong>Recommendation:</strong><br>
+            {{ recommendation }}
+        </p>
+
+        <p class="rec-text" style="margin-top:15px;color:#b45309;">
+            <strong>Disclaimer:</strong>
+            This AI system is intended for screening purposes only and should not be considered a final medical diagnosis. Please consult a qualified healthcare professional for confirmation.
+        </p>
+
+    </div>
+
+</div>
+                    
                 </div>
             </div>
         </section>
@@ -437,10 +496,83 @@
             <div class="footer-tags">
                 <span><i class="fa-solid fa-code"></i> Python / PyTorch / Flask</span>
                 <span><i class="fa-solid fa-brain"></i> Grad-CAM XAI</span>
-                <span><i class="fa-solid fa-graduation-cap"></i> Final Year Project</span>
+                <span><i class="fa-solid fa-graduation-cap"></i> AISHWARYA M</span>
             </div>
         </div>
     </footer>
+    <!-- Oral Health Assistant -->
+<div class="chatbot-button" onclick="toggleChatbot()">
+    💬
+</div>
+
+<div class="chatbot-box" id="chatbot">
+
+    <div class="chatbot-header">
+        🤖 Oral Health Assistant
+        <span class="close-btn" onclick="toggleChatbot()">✖</span>
+    </div>
+
+    <div class="chatbot-body">
+
+        <button class="faq-btn" onclick="toggleAnswer('q1')">
+            What is Oral Cancer?
+        </button>
+
+        <div class="faq-answer" id="q1">
+            Oral cancer is a type of cancer that develops in the mouth, tongue, lips, gums, cheeks, or roof of the mouth. Early detection greatly improves treatment outcomes.
+        </div>
+
+        <button class="faq-btn" onclick="toggleAnswer('q2')">
+            Symptoms
+        </button>
+
+        <div class="faq-answer" id="q2">
+            • Mouth ulcer that doesn't heal<br>
+            • Red or white patches<br>
+            • Difficulty swallowing<br>
+            • Lump inside the mouth<br>
+            • Persistent mouth pain
+        </div>
+
+        <button class="faq-btn" onclick="toggleAnswer('q3')">
+            Risk Factors
+        </button>
+
+        <div class="faq-answer" id="q3">
+            • Tobacco use<br>
+            • Alcohol consumption<br>
+            • HPV infection<br>
+            • Poor oral hygiene<br>
+            • Family history
+        </div>
+
+        <button class="faq-btn" onclick="toggleAnswer('q4')">
+            Prevention
+        </button>
+
+        <div class="faq-answer" id="q4">
+            Avoid tobacco, limit alcohol, maintain good oral hygiene, eat a healthy diet, and visit a dentist regularly.
+        </div>
+
+        <button class="faq-btn" onclick="toggleAnswer('q5')">
+            When should I see a doctor?
+        </button>
+
+        <div class="faq-answer" id="q5">
+            If a mouth ulcer, swelling, or pain lasts for more than two weeks, consult a dentist or healthcare professional.
+        </div>
+
+        <button class="faq-btn" onclick="toggleAnswer('q6')">
+            Is this AI prediction a diagnosis?
+        </button>
+
+        <div class="faq-answer" id="q6">
+            No. This application is only a screening tool and should not replace professional medical diagnosis.
+        </div>
+
+    </div>
+
+</div>
 <script>
 
 const fileInput = document.getElementById("file-input");
@@ -459,6 +591,50 @@ fileInput.addEventListener("change", function(){
 
 });
 
+</script>
+{% if prediction %}
+<script>
+window.onload = function () {
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+};
+</script>
+{% endif %}
+<script>
+function toggleChatbot() {
+
+    const chatbot = document.getElementById("chatbot");
+
+    if (chatbot.style.display === "block") {
+        chatbot.style.display = "none";
+    } else {
+        chatbot.style.display = "block";
+    }
+
+}
+
+function toggleAnswer(id) {
+
+    const answers = document.querySelectorAll(".faq-answer");
+
+    answers.forEach(answer => {
+
+        if (answer.id !== id) {
+            answer.style.display = "none";
+        }
+
+    });
+
+    const selected = document.getElementById(id);
+
+    if (selected.style.display === "block") {
+        selected.style.display = "none";
+    } else {
+        selected.style.display = "block";
+    }
+
+}
 </script>
 </body>
 </html>
